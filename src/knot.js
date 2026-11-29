@@ -15,9 +15,10 @@ export class Knot{
 
         knot.id = data.id;
         knot.content = data.content;
-        knot.children = data.children.map(
-            child => Knot.fromJSON(child)
-        );
+        if(data.children)
+            knot.children = data.children.map(
+                child => Knot.fromJSON(child)
+            );
 
         return knot;
     }

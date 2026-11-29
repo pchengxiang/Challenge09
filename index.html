@@ -7,7 +7,40 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header> <!-- 尚未需要實裝--> </header>
+    <header> 
+        <button id="project-manage">專案</button>
+       
+<dialog id="project-dialog">
+    <div class="dialog-header">
+        <h2>專案管理</h2>
+        <button id="project-dialog-close">
+            ✕
+        </button>
+    </div>
+    <section class="project-section">
+        <h3>我的專案</h3>
+        <div id="project-list">
+            <!-- JavaScript 動態生成專案列表 -->
+        </div>
+    </section>
+    <section class="project-section">
+        <h3>建立新專案</h3>
+        <form id="create-project-form">
+            <input
+                id="new-project-name"
+                type="text"
+                placeholder="輸入專案名稱"
+                required
+            >
+
+            <button type="submit">
+                建立專案
+            </button>
+        </form>
+    </section>
+</dialog>
+
+    </header>
     <aside id="knots"> <!-- 大/小節放置處 -->
         <div id="knot-controls">
             <button id="add-knot">新增 Knot</button>
