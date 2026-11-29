@@ -96,7 +96,6 @@ main {
     flex: 1;
     min-height: 0;
     width: 80%;
-    box-sizing: border-box;
     resize: none;
 }
 
@@ -319,4 +318,44 @@ footer {
 
 #create-project-form button {
     white-space: nowrap;
+}
+
+/* ==========================================
+   Highlight Settings
+========================================== */
+
+.editor-wrapper {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    width: 80%;
+}
+
+#highlight-layer,
+.editor-wrapper #knot-content {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+
+    padding: 12px;
+    font: 14px monospace;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    overflow: auto;
+}
+
+#highlight-layer {
+    pointer-events: none;
+    color: #ff0000;
+}
+
+.editor-wrapper #knot-content {
+    resize: none;
+    background: transparent;
+    color: transparent;
+    caret-color: #333;
+    z-index: 1;
 }

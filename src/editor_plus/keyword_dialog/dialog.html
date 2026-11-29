@@ -1,0 +1,27 @@
+
+<dialog id="highlight-dialog">
+    <div class="highlight-dialog-header">
+        <h2>關鍵字管理</h2>
+        <button id="close-highlight-dialog">✕</button>
+    </div>
+
+    <section class="highlight-dialog-content">
+        <div class="keyword-input-group">
+            <input
+                type="text"
+                id="keyword-input"
+                placeholder="輸入關鍵字"
+            >
+
+            <select id="keyword-type">
+                <option value="concept">概念</option>
+                <option value="language">語言</option>
+                <option value="framework">框架</option>
+            </select>
+
+            <button id="add-keyword">新增</button>
+        </div>
+
+        <div id="keyword-list"></div>
+    </section>
+</dialog>

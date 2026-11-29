@@ -40,6 +40,8 @@
     </section>
 </dialog>
 
+        <button id="highlight-dialog">高亮</button>
+        <div id="dialog-container"></div> <!--- 原始位置處:src/editor_plus/dialog -->
     </header>
     <aside id="knots"> <!-- 大/小節放置處 -->
         <div id="knot-controls">
@@ -54,14 +56,25 @@
     <main> <!-- 編輯功能，純文本 --> 
         <div id="editor-toolbar">
             <button id="save_knot">儲存</button>
+            <!--- 尚未需要實裝功能，先擺平人物關係部分-->
+            <button id="ai_generate_data">AI生成</button>
+            <button id="ai_fix_data">AI微調</button>
+            gemini金鑰:<input id="ai-key"></input>
+            <!-- 僅限本地端使用，因而尚不需考慮遮掩 -->
         </div>
         <div>
             <input id="knot-name" type="text" placeholder="Knot 名稱">
         </div>
-        <textarea id="knot-content" placeholder="在這裡撰寫劇本..."></textarea>
+        <div class="editor-wrapper">
+            <div id="highlight-layer"></div>
+            <textarea id="knot-content" placeholder="在這裡撰寫劇本..." spellcheck="false"></textarea>
+        </div>
     </main>
-    <aside> <!-- 尚未需要實裝--> </aside>
+    <aside> 
+
+    </aside>
     <footer> Created By Feng </footer>
+    <script type="module" src="./src/editor_plus/editor_plus.js"></script>
     <script type="module" src = "./src/storage.js" defer></script>
     <script type="module" src="./src/knot.js" defer></script>
     <script type="module" src="./src/main.js" defer></script>

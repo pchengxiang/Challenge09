@@ -74,6 +74,7 @@ async function saveAll() {
 const knotNameInput = document.querySelector("#knot-name");
 const knotContentInput = document.querySelector("#knot-content");
 
+
 knotNameInput.addEventListener("input", saveEditorToKnot);
 knotContentInput.addEventListener("input", saveEditorToKnot);
 
