@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>劇本創世機</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header> <!-- 尚未需要實裝--> </header>
+    <aside id="knots"> <!-- 大/小節放置處 -->
+        <div id="knot-controls">
+            <button id="add-knot">新增 Knot</button>
+            <button id="delete-knot">刪除項目</button>
+        </div>
+       <div id="knot-list"></div>
+
+           
+    </aside>
+    <div id="knots-resizer"></div>
+    <main> <!-- 編輯功能，純文本 --> 
+        <div id="editor-toolbar">
+            <button id="save_knot">儲存</button>
+        </div>
+        <div>
+            <input id="knot-name" type="text" placeholder="Knot 名稱">
+        </div>
+        <textarea id="knot-content" placeholder="在這裡撰寫劇本..."></textarea>
+    </main>
+    <aside> <!-- 尚未需要實裝--> </aside>
+    <footer> Created By Feng </footer>
+    <script type="module" src = "./src/storage.js" defer></script>
+    <script type="module" src="./src/knot.js" defer></script>
+    <script type="module" src="./src/main.js" defer></script>
+</body>
+</html>

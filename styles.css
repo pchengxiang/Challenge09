@@ -1,0 +1,224 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #f4f5f7;
+    color: #333;
+    font-family: "Noto Sans TC", sans-serif;
+}
+
+/* 頂部 */
+header {
+    height: 50px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+/* 章節欄 */
+
+#knots {
+    position: fixed;
+    top: 50px;
+    left: 0;
+    bottom: 40px;
+    width: 220px;
+    min-width: 0;
+    padding: 20px;
+    background: #fafafa;
+    border-right: 1px solid #e5e5e5;
+    overflow-y: auto;
+    transition: width 0.15s ease;
+}
+
+/* 拖曳把手 */
+#knots-resizer {
+    position: fixed;
+    top: 50px;
+    bottom: 40px;
+    left: 220px;
+    width: 5px;
+    cursor: col-resize;
+    z-index: 10;
+}
+
+#knots-resizer:hover {
+    background: #b8c8dc;
+}
+
+/* 收合狀態 */
+#knots.collapsed {
+    width: 0 !important;
+    padding: 0;
+    border: none;
+    overflow: hidden;
+}
+
+#knots-resizer.collapsed {
+    left: 0 !important;
+}
+
+#knot-controls {
+    flex-shrink: 0;
+    padding-top: 10px;
+    background: #fafafa;
+    border-top: 1px solid #e5e5e5;
+}
+
+
+/* 主要編輯區 */
+main {
+    display: flex;
+    flex-direction: column;
+
+    width: min(850px, calc(100% - 260px));
+    min-height: calc(100vh - 90px);
+
+    margin: 20px 20px 20px 240px;
+    padding: 40px 50px;
+    box-sizing: border-box;
+
+    gap: 8px;
+    background-color: #ffffff;
+    border: 1px solid #e8e8e8;
+    border-radius: 6px;
+    line-height: 1.8;
+    outline: none;
+}
+
+#knot-content {
+    flex: 1;
+    min-height: 0;
+    width: 80%;
+    box-sizing: border-box;
+    resize: none;
+}
+
+/* 右側預留區 */
+main + aside {
+    position: fixed;
+    top: 50px;
+    right: 0;
+    bottom: 40px;
+    width: 180px;
+    background-color: #fafafa;
+    border-left: 1px solid #e5e5e5;
+}
+
+/* 頁尾 */
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    border-top: 1px solid #e5e5e5;
+    color: #999;
+    font-size: 12px;
+}
+
+/* 螢幕較窄時 */
+@media (max-width: 900px) {
+    #knots {
+        width: 160px;
+    }
+
+    main {
+        width: calc(100% - 180px);
+        margin-left: 180px;
+        padding: 25px;
+    }
+
+    main + aside {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    #knots {
+        display: none;
+    }
+
+    main {
+        width: calc(100% - 20px);
+        margin: 10px;
+        padding: 20px;
+    }
+}
+
+#knot-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.knot-item {
+    padding: 7px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.knot-item:hover {
+    background: #e9edf2;
+}
+
+.knot-item.selected {
+    background: #dce7f5;
+    color: #24558b;
+}
+
+.knot-children {
+    margin-left: 18px;
+    border-left: 1px solid #ddd;
+    padding-left: 5px;
+}
+
+#add-knot {
+    width: 50%;
+    padding: 9px;
+    cursor: pointer;
+}
+
+#delete-knot{
+    width: 45%;
+    padding: 9px;
+    cursor: pointer;
+}
+
+/* Knot 項目 */
+.knot-item {
+    padding: 7px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.knot-item:hover {
+    background: #e9edf2;
+}
+
+.knot-item.selected {
+    background: #dce7f5;
+    color: #24558b;
+    font-weight: 600;
+}
+
+.knot-item[draggable="true"] {
+    cursor: grab;
+}
+
+.knot-item.drag-over {
+    background: #dce7f5;
+    outline: 1px dashed #5485bb;
+}
