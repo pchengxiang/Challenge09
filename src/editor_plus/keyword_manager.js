@@ -1,31 +1,33 @@
+import { loadKeywords, saveKeywords } from "./keywordStorage.js";
 
+const STORAGE_KEY = "editor_keywords";
 
-const KEYWORD_TYPES = {
-    person: {
-        color: "#8AB4F8"
-    },
+export class keywordManager {
+    static keywords = [];
+    static initialized = false;
 
-    concept: {
-        color: "#C58AF9"
-    },
-
-    important: {
-        color: "#F6C177"
-    },
-
-    warning: {
-        color: "#E88C8C"
+    static async init() {
+        if (!this.initialized) {
+            const keywords = await loadKeywords(STORAGE_KEY);
+            this.keywords = Array.isArray(keywords) ? keywords : [];
+            this.initialized = true;
+        }
+        return this.keywords;
     }
-};
 
-getKeyword()
-addKeyword(String)
-removeKeyword(String)
-hasKeyword(String)
+    static getKeywords() {
+        return this.keywords;
+    }
 
-//Fake Data
-const keywords = [
-    { word: "Agent", type: "concept" },
-    { word: "Phoenix", type: "technology" },
-    { word: "Elixir", type: "technology" }
-];
+    static async setKeywords(words) {
+        this.keywords = (Array.isArray(words) ? words : [])
+            .filter(item => item && typeof item.word === "string" && item.word.trim())
+            .map(item => ({ word: item.word.trim(), type: item.type || "character" }));
+        await saveKeywords(this.keywords);
+        return this.keywords;
+    }
+
+    static async setKeyword(word) {
+        return this.setKeywords([...this.keywords, word]);
+    }
+}

@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>劇本創世機</title>
     <link rel="stylesheet" href="styles.css">
+    <link
+    rel="stylesheet"
+    href="./src/editor_plus/keyword_dialog/dialog.css"
+>
 </head>
 <body>
     <header> 
@@ -40,8 +44,7 @@
     </section>
 </dialog>
 
-        <button id="highlight-dialog">高亮</button>
-        <div id="dialog-container"></div> <!--- 原始位置處:src/editor_plus/dialog -->
+        <button id="open-highlight-dialog">關鍵字管理</button>
     </header>
     <aside id="knots"> <!-- 大/小節放置處 -->
         <div id="knot-controls">
@@ -59,7 +62,8 @@
             <!--- 尚未需要實裝功能，先擺平人物關係部分-->
             <button id="ai_generate_data">AI生成</button>
             <button id="ai_fix_data">AI微調</button>
-            gemini金鑰:<input id="ai-key"></input>
+            gemini金鑰:<input id="ai-key" type="password" placeholder="Gemini API Key">
+            <input id="ai-instruction" type="text" placeholder="給 AI 的指令,例如:寫一段兩人爭吵的對白">
             <!-- 僅限本地端使用，因而尚不需考慮遮掩 -->
         </div>
         <div>
@@ -74,6 +78,7 @@
 
     </aside>
     <footer> Created By Feng </footer>
+    <div id="dialog-container"></div>
     <script type="module" src="./src/editor_plus/editor_plus.js"></script>
     <script type="module" src = "./src/storage.js" defer></script>
     <script type="module" src="./src/knot.js" defer></script>

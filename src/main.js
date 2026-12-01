@@ -1,6 +1,7 @@
 
 import { Knot } from "./knot.js";
 import { KnotStorage } from "./storage.js";
+import { initEditorPlus } from "./editor_plus/editor_plus.js";
 
 // ==========================================
 // 1. 初始化專案
@@ -73,6 +74,7 @@ async function saveAll() {
 
 const knotNameInput = document.querySelector("#knot-name");
 const knotContentInput = document.querySelector("#knot-content");
+const layer = document.querySelector("#highlight-layer")
 
 
 knotNameInput.addEventListener("input", saveEditorToKnot);
@@ -166,6 +168,8 @@ function renderKnots(parent, container) {
 
         item.addEventListener("click", () => {
             loadKnotToEditor(knot);
+            // 不知道是什麼意思
+            knotContentInput.dispatchEvent(new Event("input"));
             renderKnots(root, knotList);
         });
 
@@ -497,4 +501,27 @@ projectManageButton.addEventListener("click", async () => {
 
 projectCloseButton.addEventListener("click", () => {
     projectDialog.close();
+});
+
+// ==========================================
+// 12. keywords and highlight interface
+// ==========================================
+
+const editorPlus = await initEditorPlus(knotContentInput, layer);
+
+document.querySelector("#open-highlight-dialog")
+    .addEventListener("click", () => {
+        editorPlus.openDialog();
+    });
+
+
+// ==========================================
+// 13. AI 功能
+// ==========================================
+import { initAI } from "./ai.js"; // 放到檔案最上方的 import 區
+
+initAI({
+    getRoot: () => root,
+    getSelectedId: () => selectedKnotId,
+    textarea: knotContentInput
 });

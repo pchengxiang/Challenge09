@@ -48,3 +48,16 @@
     border: 1px solid #ddd;
     border-radius: 6px;
 }
+
+.keyword-row input {
+    flex: 1;
+    min-width: 0;
+}
+
+.keyword-row select {
+    width: 110px;
+}
+
+.keyword-row button {
+    flex-shrink: 0;
+}

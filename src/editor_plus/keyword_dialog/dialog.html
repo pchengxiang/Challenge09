@@ -6,7 +6,8 @@
     </div>
 
     <section class="highlight-dialog-content">
-        <div class="keyword-input-group">
+        <div id="keyword-list">
+            <div class="keyword-row">
             <input
                 type="text"
                 id="keyword-input"
@@ -14,14 +15,16 @@
             >
 
             <select id="keyword-type">
-                <option value="concept">概念</option>
-                <option value="language">語言</option>
-                <option value="framework">框架</option>
+                <option value="character">人物</option>
+                <option value="location">地點</option>
+                <option value="event">事件</option>
+                <option value="organization">組織</option>
+                <option value="item">物品</option>
+                <option value="plot">劇情</option>
             </select>
 
-            <button id="add-keyword">新增</button>
+              <button class="delete-keyword" hidden>刪除</button>
         </div>
-
-        <div id="keyword-list"></div>
+        </div>
     </section>
 </dialog>
